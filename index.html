@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة قلب متحركة</title>
+    <style>
+        /* خلفية حيوية مبهجة بتدرج الألوان (وردي، أبيض، أحمر ناعم) */
+        body {
+            background: linear-gradient(-45deg, #ffe6ea, #ffb6c1, #ffffff, #ff6b81);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite; /* تحريك الخلفية باستمرار */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* لمنع ظهور أشرطة التمرير */
+        }
+
+        /* أنيميشن الخلفية */
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* إعدادات القلب وتعديلها لتناسب الهواتف */
+        #heart-container {
+            font-family: 'Courier New', Courier, monospace;
+            color: #ffffff; /* لون النص أبيض ليتناسب مع الطابع الكيوت */
+            text-align: left;
+            direction: ltr;
+            /* توهج ناعم باللون الوردي والأحمر */
+            text-shadow: 0 0 5px #ff4757, 0 0 10px #ff6b81, 0 0 15px #ff4757; 
+            white-space: pre;
+            font-weight: bold;
+            
+            /* استخدام وحدات مرنة ليتكيف الحجم مع الهواتف والشاشات الكبيرة */
+            font-size: min(3.2vw, 14px); 
+            line-height: min(3.2vw, 14px);
+        }
+
+        /* تأثير النبض بعد اكتمال الكتابة */
+        .beating {
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.08); text-shadow: 0 0 10px #ff4757, 0 0 25px #ff6b81; }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.12); text-shadow: 0 0 15px #ff4757, 0 0 35px #ff6b81; }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-container"></div>
+
+    <script>
+        const container = document.getElementById('heart-container');
+        
+        const message = "I LOVE YOU HANAN ";
+        let fullText = "";
+        let charIndex = 0;
+
+        // توليد الشكل الرياضي للقلب
+        for (let y = 1.5; y > -1.5; y -= 0.1) {
+            let row = "";
+            for (let x = -1.5; x < 1.5; x += 0.05) {
+                let formula = x * x + y * y - 1;
+                if (formula * formula * formula - x * x * y * y * y <= 0.0) {
+                    row += message[charIndex % message.length];
+                    charIndex++;
+                } else {
+                    row += " ";
+                }
+            }
+            fullText += row + "\n";
+        }
+
+        // دالة الكتابة مع إبطاء السرعة
+        let index = 0;
+        function typeWriter() {
+            if (index < fullText.length) {
+                container.textContent += fullText.charAt(index);
+                index++;
+                
+                // تم إبطاء السرعة هنا (10 مللي ثانية بدلاً من 0)
+                setTimeout(typeWriter, 10); 
+            } else {
+                // تفعيل تأثير النبض بمجرد انتهاء الكتابة
+                container.classList.add("beating");
+            }
+        }
+
+        // بدء التشغيل
+        typeWriter();
+    </script>
+
+</body>
+</html>
